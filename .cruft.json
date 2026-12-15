@@ -1,6 +1,6 @@
 {
   "template": "https://github.com/projectsyn/commodore-component-template.git",
-  "commit": "e181d48cf389cc0db56825e47044d881c8e91e4d",
+  "commit": "0467318f7556e7003d16ce74a483f3a0be108f81",
   "checkout": "main",
   "context": {
     "cookiecutter": {
@@ -25,7 +25,7 @@
       "github_name": "component-backup-k8up",
       "github_url": "https://github.com/projectsyn/component-backup-k8up",
       "_template": "https://github.com/projectsyn/commodore-component-template.git",
-      "_commit": "e181d48cf389cc0db56825e47044d881c8e91e4d"
+      "_commit": "0467318f7556e7003d16ce74a483f3a0be108f81"
     }
   },
   "directory": null
