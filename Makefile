@@ -21,7 +21,7 @@ help: ## Show this help
 all: lint
 
 .PHONY: lint
-lint: lint_jsonnet lint_yaml lint_adoc lint_kubent ## All-in-one linting
+lint: lint_jsonnet lint_yaml lint_adoc lint_editorconfig lint_kubent ## All-in-one linting
 
 .PHONY: lint_jsonnet
 lint_jsonnet: $(JSONNET_FILES) ## Lint jsonnet files
@@ -30,6 +30,10 @@ lint_jsonnet: $(JSONNET_FILES) ## Lint jsonnet files
 .PHONY: lint_yaml
 lint_yaml: ## Lint yaml files
 	$(YAMLLINT_DOCKER) -f parsable -c $(YAMLLINT_CONFIG) $(YAMLLINT_ARGS) -- .
+
+.PHONY: lint_editorconfig
+lint_editorconfig: ## Lint documentation
+	$(ECLINT_DOCKER) eclint@$(ECLINT_VERSION) check .
 
 .PHONY: lint_adoc
 lint_adoc: ## Lint documentation
@@ -40,11 +44,15 @@ lint_kubent: ## Lint deprecated Kubernetes API versions
 	$(KUBENT_DOCKER) $(KUBENT_ARGS) -f $(KUBENT_FILES)
 
 .PHONY: format
-format: format_jsonnet ## All-in-one formatting
+format: format_jsonnet format_editorconfig ## All-in-one formatting
 
 .PHONY: format_jsonnet
 format_jsonnet: $(JSONNET_FILES) ## Format jsonnet files
 	$(JSONNET_DOCKER) $(JSONNETFMT_ARGS) --in-place -- $?
+
+.PHONY: format_editorconfig
+format_editorconfig: ## Fix EditorConfig issues
+	$(ECLINT_DOCKER) eclint@$(ECLINT_VERSION) fix .
 
 .PHONY: docs-serve
 docs-serve: ## Preview the documentation
